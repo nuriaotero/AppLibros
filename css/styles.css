@@ -1,0 +1,1100 @@
+
+
+
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+.user-greeting{
+
+font-size: large;
+
+
+}
+/* Estilos generales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+body {
+    background-color: #f9f3e6; /* Un fondo blanco suave */
+    color: #3e2723; /* Marrón oscuro para el texto */
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+header {
+    background: linear-gradient(135deg, #5d4037 0%, #3e2723 100%);
+    color: #f8f4e9;
+    padding: 1rem 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    border-bottom: 3px solid #8d6e63;
+    position: relative;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Nav menu - contenedor principal */
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    justify-content: space-between; /* Logo izquierda, user-greetings derecha */
+}
+
+/* Logo a la IZQUIERDA - dentro del nav-menu */
+.nav-menu .logo {
+    display: flex;
+    align-items: center;
+    margin-right: auto; /* Empuja todo lo demás a la derecha */
+}
+
+.nav-menu .logo img {
+    height: 150px;
+    width: auto;
+    max-width: 150px;
+    object-fit: contain;
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.5));
+    transition: transform 0.3s ease;
+}
+
+.nav-menu .logo img:hover {
+    transform: scale(1.05);
+}
+
+/* User greetings a la DERECHA - dentro del nav-menu */
+.nav-menu .user-greetings {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-left: auto; /* Se posiciona a la derecha */
+    cursor: pointer;
+}
+
+/* Texto de saludo */
+.user-greeting {
+    color: #f8f4e9;
+    font-family: 'Georgia', serif;
+    padding: 0.7rem 1rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.user-greeting:hover {
+    background-color: #4e342e;
+    border: 1px solid #8d6e63;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.user-greeting p {
+    margin: 0;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.user-greeting b {
+    color: #d7ccc8;
+    font-weight: 600;
+}
+
+/* Menú desplegable */
+.user-greetings .dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: linear-gradient(135deg, #fff8f0 0%, #f5eee6 100%);
+    min-width: 180px;
+    border-radius: 6px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    border: 2px solid #d7ccc8;
+    border-top: 3px solid #5d4037;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    margin-top: 0.5rem;
+}
+
+.user-greetings:hover .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    right: 15px;
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-bottom: 10px solid #5d4037;
+}
+
+.dropdown a {
+    display: block;
+    padding: 1rem 1.2rem;
+    color: #3e2723;
+    text-decoration: none;
+    font-size: 1rem;
+    font-family: 'Georgia', serif;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid #d7ccc8;
+    position: relative;
+}
+
+.dropdown a:last-child {
+    border-bottom: none;
+}
+
+.dropdown a:hover {
+    background: linear-gradient(135deg, #efebe9 0%, #d7ccc8 100%);
+    color: #2c1d17;
+    padding-left: 1.5rem;
+}
+
+
+
+.dropdown a:first-child {
+    border-radius: 6px 6px 0 0;
+}
+
+.dropdown a:last-child {
+    border-radius: 0 0 6px 6px;
+}
+
+/* Enlaces de login/register cuando NO hay usuario logueado */
+.nav-menu > li:not(:has(.user-greetings)) a {
+    color: #efebe9;
+    text-decoration: none;
+    padding: 0.7rem 1.2rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+    font-size: 1rem;
+    font-family: 'Georgia', serif;
+    white-space: nowrap;
+}
+
+.nav-menu > li:not(:has(.user-greetings)) a:hover {
+    background-color: #4e342e;
+    border: 1px solid #8d6e63;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.logo img{
+    max-width: 200px;
+}
+/* Botón de cerrar sesión específico */
+.btn-logout {
+    color: #b71c1c !important;
+    font-weight: 600;
+}
+
+.btn-logout:hover {
+    background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%) !important;
+    color: #c62828 !important;
+}
+
+/* Efectos de overlay para móviles */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.1);
+    z-index: 999;
+    display: none;
+}
+
+.overlay.active {
+    display: block;
+}
+
+/* Main content */
+main {
+    flex: 1;
+    padding: 2rem 0;
+}
+
+.page-title {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #3e2723;
+    font-size: 2.5rem;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    font-family: 'Palatino Linotype', 'Book Antiqua', serif;
+    letter-spacing: 0.5px;
+}
+
+.subtitle {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #5d4037;
+    font-size: 1.3rem;
+    font-style: italic;
+}
+
+.section-title {
+    margin-bottom: 1.5rem;
+    color: #3e2723;
+    font-size: 1.8rem;
+    border-bottom: 2px solid #8d6e63;
+    padding-bottom: 0.5rem;
+    font-family: 'Palatino Linotype', 'Book Antiqua', serif;
+}
+
+/* Cards de libros estilo antiguo con imagen a la izquierda */
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(600px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.book-card {
+    background: linear-gradient(135deg, #fff8f0 0%, #f5eee6 100%);
+    border-radius: 4px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    border: 1px solid #d7ccc8;
+    border-left: 6px solid #5d4037;
+    transition: all 0.3s ease;
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    position: relative;
+    overflow: hidden;
+}
+
+.book-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #8d6e63, transparent);
+}
+
+.book-card:hover {
+    transform: scale(102%);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    border-left-color: #3e2723;
+}
+
+.book-image-container {
+    flex-shrink: 0;
+    width: 140px;
+    position: relative;
+}
+
+.book-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 2px;
+    border: 1px solid #8d6e63;
+    box-shadow: 3px 3px 8px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+.book-card:hover .book-image {
+    transform: scale(1.05);
+    box-shadow: 5px 5px 12px rgba(0,0,0,0.3);
+}
+
+.book-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.book-title {
+    color: #3e2723;
+    font-size: 1.4rem;
+    margin-bottom: 0.3rem;
+    font-family: 'Palatino Linotype', 'Book Antiqua', serif;
+    border-bottom: 1px solid #d7ccc8;
+    padding-bottom: 0.3rem;
+}
+
+.book-author {
+    color: #5d4037;
+    font-style: italic;
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.book-synopsis {
+    color: #4e342e;
+    line-height: 1.5;
+    font-size: 1rem;
+    text-align: justify;
+}
+
+.book-owner {
+    color: #8d6e63;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    font-style: italic;
+}
+
+.book-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+/* Secciones especiales */
+.welcome-section {
+    text-align: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, #efebe9 0%, #d7ccc8 100%);
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    border: 1px solid #bcaaa4;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+}
+
+.user-welcome {
+    margin-top: 1rem;
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+.no-books {
+    text-align: center;
+    padding: 3rem;
+    background: #f5f5f5;
+    border-radius: 8px;
+    border: 2px dashed #8d6e63;
+}
+
+/* Forms estilo antiguo - GENERAL */
+.form-container {
+    max-width: 500px;
+    margin: 2rem auto;
+    background: linear-gradient(135deg, #fff8f0 0%, #f5eee6 100%);
+    padding: 2.5rem;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    border: 1px solid #d7ccc8;
+    border-top: 5px solid #5d4037;
+    position: relative;
+    overflow: hidden;
+}
+
+.form-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #8d6e63, transparent);
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.form-title {
+    color: #3e2723;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    font-family: 'Palatino Linotype', 'Book Antiqua', serif;
+}
+
+.form-subtitle {
+    color: #5d4037;
+    font-style: italic;
+    font-size: 1.1rem;
+}
+
+.form-group {
+    margin-bottom: 1.8rem;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.7rem;
+    color: #3e2723;
+    font-weight: 600;
+    font-size: 1.1rem;
+    font-family: 'Palatino Linotype', serif;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid #8d6e63;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: #fffdfa;
+    font-family: 'Georgia', serif;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #5d4037;
+    box-shadow: 0 0 0 3px rgba(93, 64, 55, 0.1), inset 0 1px 3px rgba(0,0,0,0.1);
+    background: #fff;
+    transform: translateY(-2px);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.5;
+}
+
+.file-input-container {
+    position: relative;
+}
+
+.file-input-label {
+    display: block;
+    padding: 1rem;
+    border: 2px dashed #8d6e63;
+    border-radius: 4px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #fffdfa;
+    color: #5d4037;
+}
+
+.file-input-label:hover {
+    background: #f5eee6;
+    border-color: #5d4037;
+    transform: translateY(-2px);
+}
+
+.file-input {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.file-name {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: #8d6e63;
+    font-style: italic;
+}
+
+/* Formularios específicos */
+.login-form {
+    max-width: 400px;
+}
+
+.register-form {
+    max-width: 450px;
+}
+
+.book-form {
+    max-width: 600px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.form-links {
+    text-align: center;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #d7ccc8;
+}
+
+.form-links a {
+    color: #dbd6d4;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.form-links a:hover {
+    color: #fee6e2;
+    text-decoration: underline;
+}
+
+/* Vista previa de imagen */
+.image-preview {
+    text-align: center;
+    margin: 1rem 0;
+}
+
+.current-image {
+    max-width: 200px;
+    max-height: 250px;
+    border-radius: 4px;
+    border: 2px solid #8d6e63;
+    box-shadow: 3px 3px 10px rgba(0,0,0,0.2);
+}
+
+.image-caption {
+    margin-top: 0.5rem;
+    color: #5d4037;
+    font-style: italic;
+    font-size: 0.9rem;
+}
+
+/* Buttons estilo antiguo */
+.btn {
+    display: inline-block;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    font-family: 'Georgia', serif;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+    min-width: 120px;
+}
+
+.btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+
+
+.btn-primary {
+    background: linear-gradient(135deg, #5d4037 0%, #3e2723 100%);
+    color: #f8f4e9;
+    border: 1px solid #3e2723;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #4e342e 0%, #2c1d17 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #8d6e63 0%, #6d4c41 100%);
+    color: #f8f4e9;
+    border: 1px solid #6d4c41;
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #7b5e57 0%, #5d4037 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #bf360c 0%, #8d2c0c 100%);
+    color: #f8f4e9;
+    border: 1px solid #8d2c0c;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #a5320a 0%, #7a2509 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+.btn-small {
+    padding: 0.7rem 1.5rem;
+    font-size: 1rem;
+    min-width: 80px;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+/* Dashboard */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #8d6e63;
+}
+
+.stats {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+
+.stat-card {
+    background: linear-gradient(135deg, #fff8f0 0%, #f5eee6 100%);
+    padding: 1.5rem;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    text-align: center;
+    flex: 1;
+    border: 1px solid #d7ccc8;
+    border-top: 3px solid #5d4037;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #3e2723;
+    font-family: 'Palatino Linotype', serif;
+}
+
+.stat-label {
+    color: #5d4037;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Alertas */
+.alert {
+    padding: 1.2rem;
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+    border-left: 4px solid;
+    font-size: 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.alert-error {
+    background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+    color: #b71c1c;
+    border-left-color: #d32f2f;
+}
+
+.alert-success {
+    background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%);
+    color: #1b5e20;
+    border-left-color: #388e3c;
+}
+
+/* Footer estilo antiguo */
+footer {
+    background: linear-gradient(135deg, #5d4037 0%, #3e2723 100%);
+    color: #d7ccc8;
+    padding: 2.5rem 0;
+    margin-top: auto;
+    border-top: 3px solid #8d6e63;
+    position: relative;
+}
+
+footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #d7ccc8, transparent);
+}
+
+.footer-content {
+    text-align: center;
+}
+
+.footer-nav {
+    margin-top: 1.2rem;
+}
+
+.footer-nav a {
+    color: #d7ccc8;
+    text-decoration: none;
+    margin: 0 0.8rem;
+    transition: color 0.3s ease;
+    font-size: 1rem;
+}
+
+.footer-nav a:hover {
+    color: #f8f4e9;
+    text-decoration: underline;
+}
+
+/* Media Queries para pantallas móviles (pantallas menores de 768px) */
+/* ===== RESPONSIVE DESIGN - ANCHO COMPLETO ===== */
+/* ===== TARJETAS DE LIBROS - TEXTO GRANDE DEBAJO DE IMAGEN ===== */
+
+/* Grid de libros actualizado */
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* Tarjeta de libro - diseño vertical */
+.book-card {
+    background: linear-gradient(135deg, #fff8f0 0%, #f5eee6 100%);
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    border: 1px solid #d7ccc8;
+    border-left: 8px solid #5d4037;
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column; /* Cambiado a columna */
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    min-height: 500px; /* Altura mínima consistente */
+}
+
+.book-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #8d6e63, transparent);
+}
+
+.book-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+    border-left-color: #3e2723;
+}
+
+/* Contenedor de imagen - arriba */
+.book-image-container {
+    width: 100%;
+    max-width: 220px;
+    margin: 0 auto 1.5rem auto;
+    position: relative;
+}
+
+.book-image {
+    width: 100%;
+    height: 280px; /* Altura fija para consistencia */
+    object-fit: cover;
+    border-radius: 6px;
+    border: 2px solid #8d6e63;
+    box-shadow: 4px 4px 15px rgba(0,0,0,0.2);
+    transition: all 0.4s ease;
+}
+
+.book-card:hover .book-image {
+    transform: scale(1.08);
+    box-shadow: 6px 6px 20px rgba(0,0,0,0.3);
+    border-color: #5d4037;
+}
+
+/* Contenido del libro - debajo de la imagen */
+.book-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    padding: 0 0.5rem;
+}
+
+/* Título del libro - TEXTO MÁS GRANDE */
+.book-title {
+    color: #3e2723;
+    font-size: 1.8rem; /* Aumentado */
+    margin-bottom: 0.5rem;
+    font-family: 'Palatino Linotype', 'Book Antiqua', serif;
+    border-bottom: 2px solid #d7ccc8;
+    padding-bottom: 0.8rem;
+    line-height: 1.3;
+    font-weight: 700;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+/* Autor del libro - TEXTO MÁS GRANDE */
+.book-author {
+    color: #5d4037;
+    font-style: italic;
+    margin-bottom: 0.8rem;
+    font-size: 1.3rem; /* Aumentado */
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* Sinopsis - TEXTO MÁS GRANDE Y MEJOR LEGIBILIDAD */
+.book-synopsis {
+    color: #4e342e;
+    line-height: 1.7; /* Mejor espaciado */
+    font-size: 1.1rem; /* Aumentado */
+    text-align: center;
+    margin-bottom: 1rem;
+    display: -webkit-box;
+   
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex-grow: 1;
+}
+
+/* Propietario - TEXTO MÁS GRANDE */
+.book-owner {
+    color: #8d6e63;
+    font-size: 1.1rem; /* Aumentado */
+    margin-top: 1rem;
+    font-style: italic;
+    padding: 0.8rem;
+    background: linear-gradient(135deg, #efebe9 0%, #d7ccc8 100%);
+    border-radius: 6px;
+    border-left: 3px solid #8d6e63;
+    font-weight: 500;
+}
+
+/* Acciones - botones más grandes */
+.book-actions {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.book-actions .btn {
+    padding: 0.9rem 1.8rem;
+    font-size: 1.1rem;
+    min-width: 100px;
+    border-radius: 6px;
+}
+
+/* Estados especiales para tarjetas */
+.book-card.featured {
+    border-left: 8px solid #d32f2f;
+    background: linear-gradient(135deg, #fff8f0 0%, #fce4ec 100%);
+}
+
+.book-card.new {
+    border-left: 8px solid #388e3c;
+    background: linear-gradient(135deg, #fff8f0 0%, #e8f5e8 100%);
+}
+
+/* Badge para libros nuevos o destacados */
+.book-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: linear-gradient(135deg, #5d4037 0%, #3e2723 100%);
+    color: #f8f4e9;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    z-index: 2;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+}
+
+/* ===== RESPONSIVE PARA TARJETAS ===== */
+
+/* Tablets */
+@media (max-width: 768px) {
+    .books-grid {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 1.5rem;
+    }
+    
+    .book-card {
+        padding: 1.8rem;
+        min-height: 480px;
+    }
+    
+    .book-image-container {
+        max-width: 200px;
+        margin-bottom: 1.2rem;
+    }
+    
+    .book-image {
+        height: 240px;
+    }
+    
+    .book-title {
+        font-size: 1.6rem;
+    }
+    
+    .book-author {
+        font-size: 1.2rem;
+    }
+    
+    .book-synopsis {
+        font-size: 1.05rem;
+        
+    }
+    
+    .book-owner {
+        font-size: 1rem;
+    }
+    
+    .book-actions .btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+    }
+}
+
+/* Móviles */
+@media (max-width: 480px) {
+    .books-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
+    
+    .book-card {
+        padding: 1.5rem;
+        min-height: auto;
+        margin: 0 10px;
+    }
+    
+    .book-image-container {
+        max-width: 180px;
+        margin-bottom: 1rem;
+    }
+    
+    .book-image {
+        height: 220px;
+    }
+    
+    .book-title {
+        font-size: 1.5rem;
+        padding-bottom: 0.6rem;
+    }
+    
+    .book-author {
+        font-size: 1.1rem;
+    }
+    
+    .book-synopsis {
+        font-size: 1rem;
+        
+        line-height: 1.6;
+    }
+    
+    .book-owner {
+        font-size: 0.95rem;
+        padding: 0.6rem;
+    }
+    
+    .book-actions {
+        gap: 0.6rem;
+    }
+    
+    .book-actions .btn {
+        padding: 0.7rem 1.2rem;
+        font-size: 0.95rem;
+        min-width: 90px;
+    }
+}
+
+/* Pantallas grandes - mejor distribución */
+@media (min-width: 1200px) {
+    .books-grid {
+        grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+        gap: 2.5rem;
+    }
+    
+    .book-card {
+        padding: 2.2rem;
+        min-height: 520px;
+    }
+    
+    .book-image-container {
+        max-width: 240px;
+    }
+    
+    .book-image {
+        height: 300px;
+    }
+    
+    .book-title {
+        font-size: 1.9rem;
+    }
+    
+    .book-author {
+        font-size: 1.4rem;
+    }
+    
+    .book-synopsis {
+        font-size: 1.15rem;
+    }
+}
+
+/* Efectos de hover mejorados */
+.book-card:hover .book-title {
+    color: #2c1d17;
+    border-bottom-color: #5d4037;
+}
+
+.book-card:hover .book-author {
+    color: #3e2723;
+}
+
+.book-card:hover .book-synopsis {
+    color: #3e2723;
+}
+
+/* Mejora de accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+    .book-card,
+    .book-image,
+    .book-card:hover {
+        transition: none;
+        transform: none;
+    }
+}
+
