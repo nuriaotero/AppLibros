@@ -1,35 +1,34 @@
 <?php
 session_start();
+require_once "conexion.php";
 
-//que el usuario este logueado
 if (!isset($_SESSION['login'])) {
-    header('Location: ../login.php');
+    header("Location: ../login.php");
     exit;
 }
 
-$usuario = $_SESSION['login'];
+$usuario_id = $_SESSION['usuario_id'];
 
-// que el indice es valido
-if (!isset($_GET['index']) || !is_numeric($_GET['index'])) {
-    header('Location: ../dashboard.php');
+if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
+    header("Location: ../dashboard.php");
     exit;
 }
 
-$index = (int)$_GET['index'];
+$libro_id = (int)$_GET['id'];
 
-// verificar que el libro existe y eliminarlo
-if (isset($_SESSION['libros'][$usuario][$index])) {
-    $libro = $_SESSION['libros'][$usuario][$index];
-    
-    // eliminar imagen si existe
-    if (!empty($libro['imagen']) && file_exists('img/' . $libro['imagen'])) {
-        unlink('img/' . $libro['imagen']);
+// Obtener libro para eliminar imagen
+$stmt = $pdo->prepare("SELECT portada FROM libro WHERE id = ? AND usuario_id = ?");
+$stmt->execute([$libro_id, $usuario_id]);
+$libro = $stmt->fetch();
+
+if ($libro) {
+    if (!empty($libro['portada']) && file_exists('uploads/' . $libro['portada'])) {
+        unlink('uploads/' . $libro['portada']);
     }
-    
-    // Eliminar libro del array 
-    array_splice($_SESSION['libros'][$usuario], $index, 1);
+    $stmt = $pdo->prepare("DELETE FROM libro WHERE id = ? AND usuario_id = ?");
+    $stmt->execute([$libro_id, $usuario_id]);
 }
 
-header('Location: ../dashboard.php');
+header("Location: ../dashboard.php");
 exit;
 ?>

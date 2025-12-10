@@ -1,36 +1,34 @@
 <?php
 session_start();
-
-// inicia arrays si no existen
-if (!isset($_SESSION['miembros'])) {
-    $_SESSION['miembros'] = [];
-}
-if (!isset($_SESSION['libros'])) {
-    $_SESSION['libros'] = [];
-}
+require_once "includes/conexion.php";
 
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $usuario = trim($_POST['usuario']);
+    $nombre = trim($_POST['nombre']);
+    $apellidos = trim($_POST['apellidos']);
+    $email = trim($_POST['email']);
     $password = trim($_POST['password']);
-    $comprobar = trim($_POST['comprobarPassword']);
-    
-    if (empty($usuario) || empty($password)) {
+    $confirm = trim($_POST['comprobarPassword']);
+
+    if (empty($nombre) || empty($apellidos) || empty($email) || empty($password)) {
         $error = "Todos los campos son obligatorios";
-    } else if (isset($_SESSION['miembros'][$usuario])) {
-        $error = "El usuario ya existe";
-    } else  if($password !== $comprobar){
-        $error="Las contraseñas no coinciden.";
-    }else{
-        // registra el usuario
-        $_SESSION['miembros'][$usuario] = $password;
-        $_SESSION['libros'][$usuario] = []; // array pra sus libros
-        
-        // estas loggeado despues de registrarte
-        $_SESSION['login'] = $usuario;
-        header('Location: dashboard.php');
-        exit;
+    } elseif ($password !== $confirm) {
+        $error = "Las contraseñas no coinciden";
+    } else {
+        $stmt = $pdo->prepare("SELECT id FROM usuario WHERE email = ?");
+        $stmt->execute([$email]);
+        if ($stmt->rowCount() > 0) {
+            $error = "El email ya está registrado";
+        } else {
+            $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+            $stmt = $pdo->prepare("INSERT INTO usuario (nombre, apellidos, email, password) VALUES (?, ?, ?, ?)");
+            $stmt->execute([$nombre, $apellidos, $email, $passwordHash]);
+            $_SESSION['login'] = $nombre;
+            $_SESSION['usuario_id'] = $pdo->lastInsertId();
+            header("Location: dashboard.php");
+            exit;
+        }
     }
 }
 ?>
@@ -40,51 +38,46 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <title>Registro</title>
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/png" href="img/favicon.ico">
+
 </head>
 <body>
-   
-        <div class="form-container register-form">
-            <div class="form-header">
-                <h1 class="form-title">Registrarse</h1>
-                <p class="form-subtitle">Únete a nuestra comunidad de lectores</p>
-            </div>
-
-            <?php if ($error): ?>
-                <div class="alert alert-error">
-                    <?php echo $error; ?>
-                </div>
-            <?php endif; ?>
-
-            <form method="POST">
-                <div class="form-group">
-                    <label for="usuario">Nombre de Usuario</label>
-                    <input type="text" id="usuario" name="usuario" placeholder="Elige un nombre de usuario" required>
-                    <small class="form-help">Este será tu nombre visible en la comunidad</small>
-                </div>
-                
-                <div class="form-group">
-                    <label for="password">Contraseña</label>
-                    <input type="password" id="password" name="password" placeholder="Crea una contraseña segura" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="comprobarPassword">Confirmar Contraseña</label>
-                    <input type="password" id="comprobarPassword" name="comprobarPassword" placeholder="Repite tu contraseña" required>
-                    <small class="form-help">Ambas contraseñas deben coincidir</small>
-                </div>
-                
-                <div class="form-actions">
-                    <button type="submit" class="btn btn-primary btn-full">Crear Cuenta</button>
-                </div>
-            </form>
-            
-            <div class="form-links">
-                <p>¿Ya tienes cuenta? <a href="login.php" class="btn btn-primary btn-full">Inicia sesión aquí</a></p>
-                <p><a href="index.php" class="btn btn-primary btn-full">Volver al Inicio</a></p>
-            </div>
+<main class="container">
+    <div class="form-container register-form">
+        <div class="form-header">
+            <h1 class="form-title">Registrarse</h1>
         </div>
-  
-    
-    <?php include_once "includes/footer.php" ?>
+        <?php if ($error) { echo '<div class="alert alert-error">' . htmlspecialchars($error) . '</div>'; } ?>
+        <form method="POST">
+            <div class="form-group">
+                <label for="nombre">Nombre</label>
+                <input type="text" name="nombre" id="nombre" required>
+            </div>
+            <div class="form-group">
+                <label for="apellidos">Apellidos</label>
+                <input type="text" name="apellidos" id="apellidos" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" name="email" id="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Contraseña</label>
+                <input type="password" name="password" id="password" required>
+            </div>
+            <div class="form-group">
+                <label for="comprobarPassword">Confirmar Contraseña</label>
+                <input type="password" name="comprobarPassword" id="comprobarPassword" required>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-full">Crear Cuenta</button>
+            </div>
+        </form>
+        <div class="form-links">
+            <p>¿Ya tienes cuenta? <a href="login.php" class="btn btn-primary btn-full">Inicia sesión</a></p>
+            <p><a href="index.php" class="btn btn-secondary">Volver al inicio</a></p>
+        </div>
+    </div>
+</main>
 </body>
 </html>

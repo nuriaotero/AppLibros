@@ -1,28 +1,28 @@
 <?php
 session_start();
-
-// Inicializar arrays en sesión si no existen
-if (!isset($_SESSION['miembros'])) {
-    $_SESSION['miembros'] = [];
-}
+require_once "includes/conexion.php";
 
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $usuario = trim($_POST['usuario']);
+    $email = trim($_POST['email']);
     $password = trim($_POST['password']);
-    
-    if (empty($usuario) || empty($password)) {
+
+    if (empty($email) || empty($password)) {
         $error = "Todos los campos son obligatorios";
-    } elseif (!isset($_SESSION['miembros'][$usuario])) {
-        $error = "Usuario no encontrado";
-    } elseif ($_SESSION['miembros'][$usuario] !== $password) {
-        $error = "Contraseña incorrecta";
     } else {
-        // Login exitoso - guardar en sesión
-        $_SESSION['login'] = $usuario;
-        header('Location: dashboard.php');
-        exit;
+        $stmt = $pdo->prepare("SELECT * FROM usuario WHERE email = ?");
+        $stmt->execute([$email]);
+        $usuario = $stmt->fetch();
+
+        if ($usuario && password_verify($password, $usuario['password'])) {
+            $_SESSION['login'] = $usuario['nombre'];
+            $_SESSION['usuario_id'] = $usuario['id'];
+            header("Location: dashboard.php");
+            exit;
+        } else {
+            $error = "Email o contraseña incorrectos";
+        }
     }
 }
 ?>
@@ -30,45 +30,36 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Login - AppLibros</title>
+    <title>Login</title>
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" type="image/png" href="img/favicon.ico">
+
 </head>
 <body>
-   <main class="container">
-        <div class="form-container login-form">
-            <div class="form-header">
-                <h1 class="form-title">Iniciar Sesión</h1>
-                <p class="form-subtitle">Accede a tu biblioteca personal</p>
-            </div>
-
-            <?php if ($error): ?>
-                <div class="alert alert-error">
-                    <?php echo $error; ?>
-                </div>
-            <?php endif; ?>
-
-            <form method="POST">
-                <div class="form-group">
-                    <label for="usuario">Nombre de Usuario</label>
-                    <input type="text" id="usuario" name="usuario" placeholder="Ingresa tu usuario" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="password">Contraseña</label>
-                    <input type="password" id="password" name="password" placeholder="Ingresa tu contraseña" required>
-                </div>
-                
-                <div class="form-actions">
-                    <button type="submit" class="btn btn-primary btn-full">Iniciar Sesión</button>
-                </div>
-            </form>
-            
-            <div class="form-links">
-                <p>¿No tienes cuenta? <a href="register.php" class="btn btn-primary btn-full">Regístrate aquí</a></p>
-                <p><a href="index.php" class="btn btn-primary">Volver al Inicio</a></p>
-            </div>
+<main class="container">
+    <div class="form-container login-form">
+        <div class="form-header">
+            <h1 class="form-title">Iniciar Sesión</h1>
         </div>
-    </main>
-    
+        <?php if ($error) { echo '<div class="alert alert-error">' . htmlspecialchars($error) . '</div>'; } ?>
+        <form method="POST">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" name="email" id="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Contraseña</label>
+                <input type="password" name="password" id="password" required>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-full">Iniciar Sesión</button>
+            </div>
+        </form>
+        <div class="form-links">
+            <p>¿No tienes cuenta? <a href="register.php" class="btn btn-primary btn-full">Regístrate</a></p>
+            <p><a href="index.php" class="btn btn-secondary">Volver al inicio</a></p>
+        </div>
+    </div>
+</main>
 </body>
 </html>
